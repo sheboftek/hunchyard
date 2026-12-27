@@ -1,5 +1,6 @@
 HOME = f'''
 <section class="hero"><div class="print big">{cover(0)}{ring(3)}</div><div class="say"><h1>Every post waits for your yes</h1><p class="lead">Hunchyard is commercial software for creator teams. Plan the week, look at each post, approve it, and it goes out on time.</p>
+<p class="open"><a class="btn" href="{APP}">Open Hunchyard</a> <span>For invited teams</span></p>
 <div class="next"><p class="when">Tonight at 9:30</p><p>Three coats, one winter</p><ol><li class="d">Approved</li><li class="d">Sent</li><li class="h">Waiting on Instagram</li><li>Live</li></ol></div></div></section>
 {FILM}
 <section class="wide"><h2>How a post goes out</h2><ol class="steps">
@@ -62,7 +63,7 @@ page("terms.html", "Terms of Service | Hunchyard", "The terms for using Hunchyar
 WRITE = f'<p><a class="btn" href="mailto:{MAIL}">Write to {MAIL}</a></p>' if MAIL else f'<p><a class="btn" href="{ISSUES}">Write to us on GitHub</a></p><p>Messages there are public, and you need a GitHub account. Please leave out anything private. Say what it is about, and we will arrange a private way to continue.</p>'
 page("contact.html", "Contact | Hunchyard", "Ask for access to Hunchyard, ask about your data, or report a problem.", f'''<article class="prose doc"><h1>Contact</h1><p>Ask for access, ask about your data, or tell us about a problem.</p>{WRITE}
 <h2>Asking for access</h2><p>Tell us what kind of team you are, how many creator accounts you run and on which platforms.</p><h2>Deleting data</h2><p>Name the account it is about. We may ask you to show that it is yours before we delete anything. Details are in the <a href="privacy.html">Privacy Policy</a>.</p></article>''')
-page("404.html", "Page not found | Hunchyard", "This page does not exist.", '<article class="prose doc"><h1>This page does not exist</h1><p><a class="btn" href="/hunchyard/">Go to the first page</a></p></article>')
+page("404.html", "Page not found | Hunchyard", "This page does not exist.", '<article class="prose doc"><h1>This page does not exist</h1><p><a class="btn" href="/">Go to the first page</a></p></article>')
 
 # Where TikTok sends people back after they sign in. It hands the answer to the application that asked. Only fixed addresses, never one taken from the link.
 BACK = {"mac": "http://127.0.0.1:8341/connect/tiktok/callback"}

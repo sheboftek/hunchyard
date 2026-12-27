@@ -4,6 +4,7 @@ WM = pathlib.Path("wordmark.svg").read_text()
 MAIL = ""          # the public address, once there is one
 ISSUES = "https://github.com/sheboftek/hunchyard/issues/new"
 DATE = "27 December 2026"
+APP = "https://app.hunchyard.ducta.ai/"      # the application itself, behind a sign-in
 def ring(seed, w=9):
     r = random.Random(seed); n = 34; a0 = -2.2 + r.uniform(-.3, .3); p = []
     for i in range(n + 1):
