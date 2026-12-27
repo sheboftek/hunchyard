@@ -65,7 +65,7 @@ page("contact.html", "Contact | Hunchyard", "Ask for access to Hunchyard, ask ab
 page("404.html", "Page not found | Hunchyard", "This page does not exist.", '<article class="prose doc"><h1>This page does not exist</h1><p><a class="btn" href="/hunchyard/">Go to the first page</a></p></article>')
 
 # Where TikTok sends people back after they sign in. It hands the answer to the application that asked. Only fixed addresses, never one taken from the link.
-BACK = {"mac": "http://127.0.0.1:8231/connect/tiktok/callback"}
+BACK = {"mac": "http://127.0.0.1:8341/connect/tiktok/callback"}
 import json
 pathlib.Path("connect/tiktok.html").write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Connecting TikTok | Hunchyard</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"></head><body><header><a class="wm" href="../index.html" aria-label="Hunchyard">{WM}</a></header><main id="main"><article class="prose doc"><h1>Connecting TikTok</h1><p id="t">Taking you back to Hunchyard.</p></article></main><script>
 const back = {json.dumps(BACK)}, q = new URLSearchParams(location.search), to = back[(q.get('state') || '').split('.')[0]], keep = new URLSearchParams()
