@@ -63,3 +63,12 @@ WRITE = f'<p><a class="btn" href="mailto:{MAIL}">Write to {MAIL}</a></p>' if MAI
 page("contact.html", "Contact | Hunchyard", "Ask for access to Hunchyard, ask about your data, or report a problem.", f'''<article class="prose doc"><h1>Contact</h1><p>Ask for access, ask about your data, or tell us about a problem.</p>{WRITE}
 <h2>Asking for access</h2><p>Tell us what kind of team you are, how many creator accounts you run and on which platforms.</p><h2>Deleting data</h2><p>Name the account it is about. We may ask you to show that it is yours before we delete anything. Details are in the <a href="privacy.html">Privacy Policy</a>.</p></article>''')
 page("404.html", "Page not found | Hunchyard", "This page does not exist.", '<article class="prose doc"><h1>This page does not exist</h1><p><a class="btn" href="/hunchyard/">Go to the first page</a></p></article>')
+
+# Where TikTok sends people back after they sign in. It hands the answer to the application that asked. Only fixed addresses, never one taken from the link.
+BACK = {"mac": "http://127.0.0.1:8231/connect/tiktok/callback"}
+import json
+pathlib.Path("connect/tiktok.html").write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Connecting TikTok | Hunchyard</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"></head><body><header><a class="wm" href="../index.html" aria-label="Hunchyard">{WM}</a></header><main id="main"><article class="prose doc"><h1>Connecting TikTok</h1><p id="t">Taking you back to Hunchyard.</p></article></main><script>
+const back = {json.dumps(BACK)}, q = new URLSearchParams(location.search), to = back[(q.get('state') || '').split('.')[0]], keep = new URLSearchParams()
+for (const k of ['code', 'scopes', 'state', 'error', 'error_description']) if (q.has(k)) keep.set(k, q.get(k))
+if (to && q.has('state')) location.replace(to + '?' + keep); else document.getElementById('t').textContent = 'This page finishes a TikTok connection. Start it in Hunchyard, under Accounts.'
+</script></body></html>''')
